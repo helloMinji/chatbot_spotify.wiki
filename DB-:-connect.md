@@ -25,7 +25,7 @@ def main():
 ``` python
         conn = pymysql.connect(host, user=username, passwd=password, db=database, port=port, use_unicode=True, charset='utf8')
 ```
-**host → host=host**
+:bulb: **host → host=host**
 : 오류가 생겨서 이렇게 변경하니 성공!     
 
 > 연결된 db와의 상호작용을 위해 cursor setting
