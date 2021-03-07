@@ -2,8 +2,8 @@
 2. [Execute](https://github.com/helloMinji/chatbot_spotify/wiki/파일-실행)
 3. Spotify API
     1. [Get Access Token](https://github.com/helloMinji/chatbot_spotify/wiki/Spotify-API-(Get-Access-Token))
-    2. [Search](https://github.com/helloMinji/chatbot_spotify/wiki/Spotify-API-(Get-an-Artist's-Albums)-(pagination))
-    3. [Get an Artist's Album](https://github.com/helloMinji/chatbot_spotify/wiki/Spotify-API-(Search))
+    2. [Search](https://github.com/helloMinji/chatbot_spotify/wiki/Spotify-API-(Search))
+    3. [Get an Artist's Album](https://github.com/helloMinji/chatbot_spotify/wiki/Spotify-API-(Get-an-Artist's-Albums)-(pagination))
 4. DB
     1. [Connect](https://github.com/helloMinji/chatbot_spotify/wiki/DB-:-connect)
     2. [Insesrt & Update Data](https://github.com/helloMinji/chatbot_spotify/wiki/DB-:-Insert-&-Update-data)
