@@ -53,7 +53,7 @@
                     }
                 )
 ```
-> 데이터 insert & update [(내용을 까먹었다면)](https://github.com/helloMinji/chatbot_spotify/wiki/3.-DB-:-Insert-&-Update-data)
+> 데이터 insert & update [(내용을 까먹었다면)](https://github.com/helloMinji/chatbot_spotify/wiki/DB-:-Insert-&-Update-data)
 ``` python
     for data in artist_genres:
         insert_row(cursor, data, 'artist_genres')
