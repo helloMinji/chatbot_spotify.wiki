@@ -1,6 +1,6 @@
-## Insert
+## Put data
 
-(Insert할 데이터를 가져오기 위해 spotify API 사용 위한 코드 추가)
+(Put할 데이터를 가져오기 위해 spotify API 사용 위한 코드 추가)
 ``` python
 # spotify api 사용 위한 import 추가
 import requests
@@ -81,7 +81,7 @@ def get_headers(client_id, client_secret):
 		raw = json.loads(r.text)
 ```
 
-#### 3. Insert
+#### 3. Put
 ``` python
 		for track in raw['tracks']:
 ```
@@ -95,19 +95,64 @@ def get_headers(client_id, client_secret):
 ``` python
 			data.update(track)
 ```
-> **⭐Insert** (single item)
+> **⭐Put** (single item)
 ``` python
 			table.put_item(
 				Item=data
 			)
 ```
-> **⭐Insert** (using batch)
+> **⭐Put** (using batch)
 ``` python
 			with table.batch_writer() as batch:
 				batch.put_item(
-			 	Item=
+			 	Item=data
 			)
 ``` 
 
 ![blank](https://user-images.githubusercontent.com/41939828/109697612-c8ab8f80-7bd1-11eb-9e97-dfe27ec7d412.JPG)
 
+## Get data
+
+(querying, scanning 위한 import 추가)
+``` python
+from boto3.dynamodb.conditions import Key, Attr
+```
+
+#### Table define: dynamodb에서 사용할 table 지정
+``` python
+	table = dynamodb.Table('top_tracks')
+```
+#### 1. Get
+dynamo db 생성 시 설정했던 키가 모두 있어야만(partition key, sort key) 에러 없이 불러와진다.
+``` python
+	response = table.get_item(
+		Key=(
+			'artist_id': '특정값'	# partition key
+			'id': '특정값'		# sort key
+		)
+	)
+```
+
+#### 2. Querying ⭐ (key를 모르는데 불러오고 싶다면)
+> primary key(partition key)만 알고 있을 때
+``` python
+	response2 = table.query(
+		# key로 가져올 때
+		KeyConditionExpression=Key('artist_id').eq('특정값'),
+		# 조건으로 가져올 때
+		FilterExpression=Attr('popularity').gt(80)
+	)
+
+	print(response2['Items'])
+```
+
+#### 3. Scanning ⭐ (key를 모르는데 불러오고 싶다면)
+> key는 하나도 모르고 다른 정보만 알고 있을 때
+``` python
+	response3 = table.scan(
+		FilterExpression=Attr('popularity').gt(80)
+	)
+
+	print(response3['Items'])
+```
+**❗ scanning은 key가 없기 때문에 시간이 굉장히 오래 걸리는 작업이므로, 반드시 필요할 때만 사용할 것.**
