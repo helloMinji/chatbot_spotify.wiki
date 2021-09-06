@@ -1,3 +1,11 @@
+- 필요한 패키지 불러오기
+```python
+import boto3        # aws sdk
+import pandas as pd # 특정 jsonpath만 가져오기 위해
+import jsonpath     # pip3 install jsonpath --user
+```
+
+![image](https://user-images.githubusercontent.com/41939828/109697612-c8ab8f80-7bd1-11eb-9e97-dfe27ec7d412.JPG)
 
 ## 1. top-track API 활용
 
