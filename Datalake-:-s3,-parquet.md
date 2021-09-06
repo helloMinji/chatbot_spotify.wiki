@@ -102,3 +102,38 @@ import jsonpath     # pip3 install jsonpath --user
     data = open('top-tracks.parquet','rb')
     object.put(Body=data)
 ```
+
+![image](https://user-images.githubusercontent.com/41939828/109697612-c8ab8f80-7bd1-11eb-9e97-dfe27ec7d412.JPG)
+
+## 2. Audio features API 활용 (batch)
+
+#### 1. 배치 만들기
+``` python
+        tracks_batch = [track_ids[i: i+100] for i in range(0, len(track_ids), 100)] # audio features는 100개까지만 가능
+
+        audio_features = []
+```
+#### 2. batch 활용하여 데이터 불러오기
+``` python
+        for i in tracks_batch:
+            ids = ','.join(i)
+            URL = "https://api.spotify.com/v1/audio-features/?ids={}".format(ids)
+            r = requests.get(URL, headers=headers)
+            raw = json.loads(r.text)
+```
+#### 3. 데이터 업데이트
+``` python
+            audio_features.extend(raw['audio_features'])
+```
+#### 4. DataFrame -> Parquet ⭐
+``` python
+        audio_features = pd.DataFrame(audio_features)
+        audio_features.to_parquet('audio-features.parquet', engine='pyarrow', compression='snappy')
+```
+#### 5. s3에 저장 ⭐
+``` python
+        s3 = boto3.resource('s3')
+        object = s3.Object('spotify-artists', 'audio-features/dt={}/audio-features.parquet'.format(dt))
+        data = open('audio-features.parquet','rb')
+        object.put(Body=data)
+```
